@@ -1,0 +1,105 @@
+{
+  "title": "Getting Started Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What happens to type annotations such as `: string` when your program runs?",
+      "answers": [
+        { "id": "q1_a", "text": "They are removed, so the running program is plain JavaScript", "correct": true },
+        { "id": "q1_b", "text": "They are checked again on every line while the program runs", "correct": false },
+        { "id": "q1_c", "text": "They slow the program down a little but keep it safe", "correct": false }
+      ],
+      "feedback": "Types exist only at compile time. They are erased before the program runs, so TypeScript adds no runtime cost and cannot check data that arrives while the program runs."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You run `node src/app.ts` and your file contains a type error. What does Node do?",
+      "answers": [
+        { "id": "q2_a", "text": "It refuses to run and prints the type error", "correct": false },
+        { "id": "q2_b", "text": "It runs the program, because Node only removes types and does not check them", "correct": true },
+        { "id": "q2_c", "text": "It fixes the error automatically and then runs the program", "correct": false }
+      ],
+      "feedback": "Node strips the types and runs what is left. Checking is the job of the TypeScript compiler, so run `npm run check` (tsc) as well."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which declaration should you use by default for a value that never changes?",
+      "answers": [
+        { "id": "q3_a", "text": "var", "correct": false },
+        { "id": "q3_b", "text": "let", "correct": false },
+        { "id": "q3_c", "text": "const", "correct": true }
+      ],
+      "feedback": "Use const by default and switch to let only when you need to reassign. Avoid var."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What type does TypeScript infer for `let count = 10;`?",
+      "answers": [
+        { "id": "q4_a", "text": "number", "correct": true },
+        { "id": "q4_b", "text": "10", "correct": false },
+        { "id": "q4_c", "text": "any", "correct": false }
+      ],
+      "feedback": "A `let` can be reassigned, so TypeScript widens the type to `number`. A `const count = 10` would have the literal type `10`."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "When is a type annotation required on a variable?",
+      "answers": [
+        { "id": "q5_a", "text": "Always, on every variable", "correct": false },
+        { "id": "q5_b", "text": "When the variable is declared without a starting value", "correct": true },
+        { "id": "q5_c", "text": "Only for strings", "correct": false }
+      ],
+      "feedback": "With no starting value, TypeScript cannot infer the type, so you declare it, for example `let code: string;`."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these are true about `0.1 + 0.2` in TypeScript and JavaScript?",
+      "answers": [
+        { "id": "q6_a", "text": "The result is 0.30000000000000004", "correct": true },
+        { "id": "q6_b", "text": "`0.1 + 0.2 === 0.3` is false", "correct": true },
+        { "id": "q6_c", "text": "It is a bug in TypeScript", "correct": false },
+        { "id": "q6_d", "text": "Storing money as whole cents avoids this problem", "correct": true }
+      ],
+      "feedback": "Standard floating-point numbers cannot store some decimals exactly, in every language that uses them. Whole cents are exact."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "With `strict` on, what does `const nickname: string = null;` do?",
+      "answers": [
+        { "id": "q7_a", "text": "It compiles, because null is a valid string", "correct": false },
+        { "id": "q7_b", "text": "It is a type error, because null is not assignable to string", "correct": true },
+        { "id": "q7_c", "text": "It sets nickname to an empty string", "correct": false }
+      ],
+      "feedback": "Strict null checking means null and undefined are not part of every type. Use `string | null` or `string | undefined` if the value may be missing."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these can TypeScript's type checking catch before the program runs?",
+      "answers": [
+        { "id": "q8_a", "text": "Assigning text to a variable declared as a number", "correct": true },
+        { "id": "q8_b", "text": "Calling a function with the wrong type of argument", "correct": true },
+        { "id": "q8_c", "text": "Using the wrong tax rate in a calculation", "correct": false },
+        { "id": "q8_d", "text": "Misspelling a property name on an object", "correct": true }
+      ],
+      "feedback": "TypeScript catches misuse of values by type. It cannot know that a tax rate is wrong, because that is a logic error and the types are all valid."
+    }
+  ]
+}

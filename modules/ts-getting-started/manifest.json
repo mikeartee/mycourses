@@ -1,0 +1,44 @@
+{
+  "id": "ts-getting-started",
+  "title": "Getting Started with TypeScript",
+  "description": "What TypeScript is, how to set up a project and run code on your own machine, and how to store and label data with variables and basic types.",
+  "lessons": [
+    {
+      "id": "what-is-typescript",
+      "title": "What TypeScript Is and Why It's Worth Learning",
+      "type": "content",
+      "markdownPath": "what-is-typescript.md",
+      "objectives": [
+        "Explain what a type is and what a type system does",
+        "Tell compile time apart from runtime",
+        "Explain why types are erased before a program runs",
+        "Name what TypeScript can and cannot catch"
+      ]
+    },
+    {
+      "id": "setup-and-running",
+      "title": "Setting Up and Running TypeScript",
+      "type": "content",
+      "markdownPath": "setup-and-running.md",
+      "objectives": [
+        "Install Node.js, create a project and add TypeScript",
+        "Configure tsconfig.json and know what each option does",
+        "Run a .ts file with Node and check types with tsc",
+        "Read a compiler error to find the file, line and cause"
+      ]
+    },
+    {
+      "id": "variables-and-basic-types",
+      "title": "Variables and Basic Types",
+      "type": "content",
+      "markdownPath": "variables-and-basic-types.md",
+      "objectives": [
+        "Declare variables with const and let",
+        "Use string, number and boolean and let TypeScript infer types",
+        "Build text with template literals and convert between types",
+        "Explain null, undefined and why strict mode matters"
+      ]
+    },
+    { "id": "quiz", "title": "Getting Started Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

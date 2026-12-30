@@ -1,0 +1,18 @@
+{
+  "id": "learn-typescript",
+  "title": "Learn TypeScript: From Zero to Confident",
+  "description": "A complete, self-contained introduction to TypeScript for people who have never programmed. Learn the language from the ground up: variables, control flow, functions, data structures, then the type system itself, including unions, narrowing, generics, classes, modules, async code and error handling. Everything runs on your own machine with no AI tools or online playgrounds needed.",
+  "estimatedDuration": "14-18 hours",
+  "welcomePath": "welcome.md",
+  "modules": [
+    "ts-getting-started",
+    "ts-control-flow",
+    "ts-functions",
+    "ts-data-structures",
+    "ts-type-system",
+    "ts-generics",
+    "ts-classes-modules",
+    "ts-async-errors",
+    "ts-practical"
+  ]
+}

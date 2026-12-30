@@ -1,0 +1,68 @@
+{
+  "id": "ts-type-system",
+  "title": "The Type System",
+  "description": "Unions and literal types, narrowing, unknown versus any, assertions, enum alternatives, keyof, satisfies, and how assignability and inference work.",
+  "lessons": [
+    {
+      "id": "unions-and-literal-types",
+      "title": "Union and Literal Types",
+      "type": "content",
+      "markdownPath": "unions-and-literal-types.md",
+      "objectives": [
+        "Write union types and explain what you can do with them",
+        "Use literal types and unions of literals for fixed sets of choices",
+        "Derive a type from a list of values with as const",
+        "Tell unions from intersections"
+      ]
+    },
+    {
+      "id": "narrowing",
+      "title": "Narrowing: Proving What a Value Is",
+      "type": "content",
+      "markdownPath": "narrowing.md",
+      "objectives": [
+        "Narrow with typeof, truthiness, equality, in and instanceof",
+        "Model data with discriminated unions",
+        "Check every case with a never exhaustiveness check",
+        "Write user-defined type guards"
+      ]
+    },
+    {
+      "id": "unknown-any-never",
+      "title": "any, unknown and never",
+      "type": "content",
+      "markdownPath": "unknown-any-never.md",
+      "objectives": [
+        "Explain why any is unsafe and where it sneaks in",
+        "Use unknown for values you must validate",
+        "Recognise the three ways never appears",
+        "Tell void, undefined and null apart"
+      ]
+    },
+    {
+      "id": "assertions-enums-and-satisfies",
+      "title": "Assertions, Enums, keyof and satisfies",
+      "type": "content",
+      "markdownPath": "assertions-enums-and-satisfies.md",
+      "objectives": [
+        "Use as and ! sparingly and explain their risk",
+        "Replace enums with unions and as const objects",
+        "Use typeof, keyof and indexed access types",
+        "Use satisfies to check a value without widening it"
+      ]
+    },
+    {
+      "id": "type-compatibility-and-inference",
+      "title": "How Types Relate: Assignability and Inference",
+      "type": "content",
+      "markdownPath": "type-compatibility-and-inference.md",
+      "objectives": [
+        "Explain assignability and read is-not-assignable errors",
+        "See how structural typing treats extra and missing properties",
+        "Know where inference works and where to annotate",
+        "Avoid the Object.keys trap"
+      ]
+    },
+    { "id": "quiz", "title": "Type System Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

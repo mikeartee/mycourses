@@ -1,0 +1,128 @@
+{
+  "title": "Practical TypeScript Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `\"strict\": true` do?",
+      "answers": [
+        { "id": "q1_a", "text": "Turns on a family of safety checks, including strictNullChecks and noImplicitAny", "correct": true },
+        { "id": "q1_b", "text": "Makes the program run faster", "correct": false },
+        { "id": "q1_c", "text": "Forbids using classes", "correct": false }
+      ],
+      "feedback": "strict is a master switch for the main type-safety checks, and it is the best default for any project."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which flag makes the checker report `Not all code paths return a value`?",
+      "answers": [
+        { "id": "q2_a", "text": "noImplicitReturns", "correct": true },
+        { "id": "q2_b", "text": "noUnusedLocals", "correct": false },
+        { "id": "q2_c", "text": "alwaysStrict", "correct": false }
+      ],
+      "feedback": "noImplicitReturns reports functions where some paths return a value and others fall off the end."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You see a long, multi-line error message. Where should you look first for the real cause?",
+      "answers": [
+        { "id": "q3_a", "text": "The last line", "correct": true },
+        { "id": "q3_b", "text": "The first line only, and ignore the rest", "correct": false },
+        { "id": "q3_c", "text": "The middle line", "correct": false }
+      ],
+      "feedback": "The first lines say where. The last line usually states the specific mismatch."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The compiler reports five errors. What is the best strategy?",
+      "answers": [
+        { "id": "q4_a", "text": "Fix the first one and re-run, because later errors are often knock-on effects", "correct": true },
+        { "id": "q4_b", "text": "Fix the last one first", "correct": false },
+        { "id": "q4_c", "text": "Silence all five with @ts-ignore", "correct": false }
+      ],
+      "feedback": "One wrong type can cause several errors further down. Fix the first and the list usually shrinks."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why is `// @ts-expect-error` safer than `// @ts-ignore`?",
+      "answers": [
+        { "id": "q5_a", "text": "It warns you if the error it was hiding goes away, so stale suppressions cannot linger", "correct": true },
+        { "id": "q5_b", "text": "It fixes the error automatically", "correct": false },
+        { "id": "q5_c", "text": "It runs faster", "correct": false }
+      ],
+      "feedback": "@ts-expect-error says that the next line is meant to be an error. If it stops being one, the checker reports the comment."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A program compiles cleanly but crashes with `Cannot read properties of undefined`. What is a likely cause?",
+      "answers": [
+        { "id": "q6_a", "text": "Data from outside was never validated, or a type assertion claimed something untrue", "correct": true },
+        { "id": "q6_b", "text": "The compiler is broken", "correct": false },
+        { "id": "q6_c", "text": "TypeScript does not support objects", "correct": false }
+      ],
+      "feedback": "Types are erased at runtime, so unvalidated data and wrong assertions can still produce undefined where the types promised a value."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which command runs only the test file `src/cart.test.ts` with Node's built-in runner?",
+      "answers": [
+        { "id": "q7_a", "text": "node --test src/cart.test.ts", "correct": true },
+        { "id": "q7_b", "text": "node --test src/", "correct": false },
+        { "id": "q7_c", "text": "tsc --test", "correct": false }
+      ],
+      "feedback": "Pass a file path or a quoted glob. Passing only a folder name does not work."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these make code easier to test?",
+      "answers": [
+        { "id": "q8_a", "text": "Pure functions that return results instead of printing", "correct": true },
+        { "id": "q8_b", "text": "Passing dependencies, such as a send function, in as parameters", "correct": true },
+        { "id": "q8_c", "text": "Reading files and the network deep inside every function", "correct": false },
+        { "id": "q8_d", "text": "Keeping input and output in a few small, separate places", "correct": true }
+      ],
+      "feedback": "Keep the rules pure and push input and output to the edges, so tests can call functions directly."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_CHOICE",
+      "question": "In a test-first workflow, why must you run the new test and watch it fail before writing the code?",
+      "answers": [
+        { "id": "q9_a", "text": "It proves the test can fail, so it is really testing something", "correct": true },
+        { "id": "q9_b", "text": "Failing tests make the code faster", "correct": false },
+        { "id": "q9_c", "text": "The compiler requires it", "correct": false }
+      ],
+      "feedback": "A test that has never failed might be checking nothing at all."
+    },
+    {
+      "id": "q10",
+      "questionNumber": 10,
+      "type": "MULTIPLE_CHOICE",
+      "question": "In the capstone, why does the rules file (`library.ts`) never read files or print anything?",
+      "answers": [
+        { "id": "q10_a", "text": "Pure functions are easy to test and reason about, so input and output stay at the edges", "correct": true },
+        { "id": "q10_b", "text": "Node does not allow it", "correct": false },
+        { "id": "q10_c", "text": "It would make the types wrong", "correct": false }
+      ],
+      "feedback": "Separating rules from input and output is a design choice that makes the core logic simple to test."
+    }
+  ]
+}

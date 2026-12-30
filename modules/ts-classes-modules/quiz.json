@@ -1,0 +1,140 @@
+{
+  "title": "Classes and Modules Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does the `new` keyword do in `new Book(\"Emma\", 474)`?",
+      "answers": [
+        { "id": "q1_a", "text": "Creates a new instance of the class and runs its constructor", "correct": true },
+        { "id": "q1_b", "text": "Declares a new class called Book", "correct": false },
+        { "id": "q1_c", "text": "Copies an existing Book", "correct": false }
+      ],
+      "feedback": "A class is a blueprint, and new builds one object from it."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why does `constructor(public x: number) {}` give an error in this course's setup?",
+      "answers": [
+        { "id": "q2_a", "text": "Parameter properties generate runtime code, and erasableSyntaxOnly rejects them", "correct": true },
+        { "id": "q2_b", "text": "Constructors cannot have parameters", "correct": false },
+        { "id": "q2_c", "text": "x is a reserved word", "correct": false }
+      ],
+      "feedback": "Declare the field in the class body and assign it in the constructor instead."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the difference between `private balance` and `#balance`?",
+      "answers": [
+        { "id": "q3_a", "text": "private is checked only by the compiler. #balance is truly hidden at runtime too", "correct": true },
+        { "id": "q3_b", "text": "They are identical", "correct": false },
+        { "id": "q3_c", "text": "#balance can be read from anywhere", "correct": false }
+      ],
+      "feedback": "TypeScript's private is erased at runtime. JavaScript's # fields are enforced by the language."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "In a derived class constructor, what must you do before using `this`?",
+      "answers": [
+        { "id": "q4_a", "text": "Call super(...)", "correct": true },
+        { "id": "q4_b", "text": "Declare it with let", "correct": false },
+        { "id": "q4_c", "text": "Nothing, this is always available", "correct": false }
+      ],
+      "feedback": "super(...) runs the base class constructor, which sets up the object."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which statements about abstract classes are true?",
+      "answers": [
+        { "id": "q5_a", "text": "You cannot create an instance of one directly", "correct": true },
+        { "id": "q5_b", "text": "They can declare abstract methods that subclasses must implement", "correct": true },
+        { "id": "q5_c", "text": "They cannot contain ordinary methods", "correct": false },
+        { "id": "q5_d", "text": "A subclass that does not implement every abstract method is an error", "correct": true }
+      ],
+      "feedback": "An abstract class can mix finished methods with abstract ones that each subclass must supply."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "How many classes can a class extend, and how many interfaces can it implement?",
+      "answers": [
+        { "id": "q6_a", "text": "Extend one class, implement any number of interfaces", "correct": true },
+        { "id": "q6_b", "text": "Extend any number of classes, implement one interface", "correct": false },
+        { "id": "q6_c", "text": "Exactly one of each", "correct": false }
+      ],
+      "feedback": "Inheritance is single. Interfaces can be combined freely, and they carry no code."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does \"prefer composition over inheritance\" mean?",
+      "answers": [
+        { "id": "q7_a", "text": "Build classes from smaller parts they have, instead of long chains of parents they are", "correct": true },
+        { "id": "q7_b", "text": "Never use classes", "correct": false },
+        { "id": "q7_c", "text": "Always use abstract classes", "correct": false }
+      ],
+      "feedback": "A Car has an Engine. Deep inheritance trees are rigid, so keep them shallow."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why must you write `import type { User } from \"./user.ts\"` for an interface when `verbatimModuleSyntax` is on?",
+      "answers": [
+        { "id": "q8_a", "text": "Types vanish at runtime, so a type-only import tells the compiler it is safe to delete", "correct": true },
+        { "id": "q8_b", "text": "Interfaces are slower to import", "correct": false },
+        { "id": "q8_c", "text": "It is optional, and makes no difference", "correct": false }
+      ],
+      "feedback": "verbatimModuleSyntax keeps import lines meaning exactly what they say, so type-only imports must be marked."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_CHOICE",
+      "question": "How do you import Node's built-in path module?",
+      "answers": [
+        { "id": "q9_a", "text": "import { join } from \"node:path\";", "correct": true },
+        { "id": "q9_b", "text": "import { join } from \"./path\";", "correct": false },
+        { "id": "q9_c", "text": "npm install path first", "correct": false }
+      ],
+      "feedback": "Built-in modules use the node: prefix and need no installation."
+    },
+    {
+      "id": "q10",
+      "questionNumber": 10,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the type of `process.env[\"HOME_DIR\"]`?",
+      "answers": [
+        { "id": "q10_a", "text": "string | undefined", "correct": true },
+        { "id": "q10_b", "text": "string", "correct": false },
+        { "id": "q10_c", "text": "unknown", "correct": false }
+      ],
+      "feedback": "An environment variable may not be set, so handle undefined with ?? or an explicit check."
+    },
+    {
+      "id": "q11",
+      "questionNumber": 11,
+      "type": "MULTIPLE_CHOICE",
+      "question": "`new Date(\"2026-01-30T00:00:00Z\")` has one month added with `setUTCMonth(getUTCMonth() + 1)`. What happens?",
+      "answers": [
+        { "id": "q11_a", "text": "It rolls over to 2 March, because 30 February does not exist", "correct": true },
+        { "id": "q11_b", "text": "It throws an error", "correct": false },
+        { "id": "q11_c", "text": "It becomes 28 February", "correct": false }
+      ],
+      "feedback": "Date arithmetic rolls overflowing days into the next month. Always test the awkward end-of-month cases."
+    }
+  ]
+}

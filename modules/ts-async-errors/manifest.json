@@ -1,0 +1,44 @@
+{
+  "id": "ts-async-errors",
+  "title": "Async Code, Errors and Validation",
+  "description": "Write asynchronous code with promises and async/await, handle errors well, and validate untrusted data so the types you declare match the data you really have.",
+  "lessons": [
+    {
+      "id": "promises-and-async-await",
+      "title": "Promises and async/await",
+      "type": "content",
+      "markdownPath": "promises-and-async-await.md",
+      "objectives": [
+        "Explain what a Promise is and why async code exists",
+        "Write async functions and use await with try/catch",
+        "Run work in sequence, in parallel with Promise.all, and handle every outcome with allSettled",
+        "Predict the order in which asynchronous code runs"
+      ]
+    },
+    {
+      "id": "error-handling",
+      "title": "Handling Errors Well",
+      "type": "content",
+      "markdownPath": "error-handling.md",
+      "objectives": [
+        "Throw and catch errors, and handle unknown in catch",
+        "Write custom error classes and keep the original error as a cause",
+        "Choose between throwing and returning a Result",
+        "Use assertion functions for invariants"
+      ]
+    },
+    {
+      "id": "validating-untrusted-data",
+      "title": "Validating Untrusted Data",
+      "type": "content",
+      "markdownPath": "validating-untrusted-data.md",
+      "objectives": [
+        "Explain why as is not validation and why types are erased",
+        "Receive outside data as unknown and check it with type guards",
+        "Build a small schema library that derives types from checks",
+        "Decide where in a program validation belongs"
+      ]
+    },
+    { "id": "quiz", "title": "Async and Errors Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "ts-practical",
+  "title": "Practical TypeScript",
+  "description": "Configure the compiler and strict mode, read and fix compiler errors, test your code, keep a cheat sheet to hand, and finish with a complete capstone project.",
+  "lessons": [
+    {
+      "id": "tsconfig-and-strict-mode",
+      "title": "tsconfig.json and Strict Mode",
+      "type": "content",
+      "markdownPath": "tsconfig-and-strict-mode.md",
+      "objectives": [
+        "Explain what each strict check catches",
+        "Choose extra checks such as noUncheckedIndexedAccess and exactOptionalPropertyTypes",
+        "Configure output, declarations and shared config with extends",
+        "Adopt strictness gradually in an existing project"
+      ]
+    },
+    {
+      "id": "reading-compiler-errors",
+      "title": "Reading Compiler Errors and Debugging",
+      "type": "content",
+      "markdownPath": "reading-compiler-errors.md",
+      "objectives": [
+        "Read any compiler error from the last line up",
+        "Recognise the most common errors and their fixes",
+        "Debug runtime errors with printing, stack traces and the debugger",
+        "Use @ts-expect-error responsibly"
+      ]
+    },
+    {
+      "id": "testing-your-code",
+      "title": "Testing Your Code",
+      "type": "content",
+      "markdownPath": "testing-your-code.md",
+      "objectives": [
+        "Write tests with node:test and node:assert",
+        "Decide what is worth testing and use tests first",
+        "Use mocks and design code to be testable",
+        "Test types with @ts-expect-error"
+      ]
+    },
+    {
+      "id": "cheat-sheet",
+      "title": "TypeScript Cheat Sheet",
+      "type": "content",
+      "markdownPath": "cheat-sheet.md",
+      "objectives": [
+        "Find any piece of syntax from the course quickly",
+        "Choose the right tool with the decision tables"
+      ]
+    },
+    {
+      "id": "capstone-project",
+      "title": "Capstone Project: A Reading List Manager",
+      "type": "content",
+      "markdownPath": "capstone-project.md",
+      "objectives": [
+        "Design a program in layers with pure logic at the core",
+        "Combine types, validation, async file access and tests in one program",
+        "Extend a working program test-first"
+      ]
+    },
+    { "id": "quiz", "title": "Practical TypeScript Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

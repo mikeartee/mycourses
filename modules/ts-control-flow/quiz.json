@@ -1,0 +1,117 @@
+{
+  "title": "Control Flow Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which operator should you use to check whether two values are equal?",
+      "answers": [
+        { "id": "q1_a", "text": "==", "correct": false },
+        { "id": "q1_b", "text": "===", "correct": true },
+        { "id": "q1_c", "text": "=", "correct": false }
+      ],
+      "feedback": "=== compares without converting types. == converts types first and gives surprising results. A single = assigns a value."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does this print? `const score = 85;` `if (score >= 60) { console.log(\"C\"); } else if (score >= 80) { console.log(\"B\"); }`",
+      "answers": [
+        { "id": "q2_a", "text": "C", "correct": true },
+        { "id": "q2_b", "text": "B", "correct": false },
+        { "id": "q2_c", "text": "C and then B", "correct": false }
+      ],
+      "feedback": "Conditions are checked from the top and only the first match runs. Put the most specific condition first."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these values are falsy?",
+      "answers": [
+        { "id": "q3_a", "text": "0", "correct": true },
+        { "id": "q3_b", "text": "\"\" (an empty string)", "correct": true },
+        { "id": "q3_c", "text": "\"0\" (the text zero)", "correct": false },
+        { "id": "q3_d", "text": "undefined", "correct": true }
+      ],
+      "feedback": "The falsy values are false, 0, \"\", null, undefined, NaN and 0n. The text \"0\" is a non-empty string, so it is truthy."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the value of `count ?? 10` when `count` is `0`?",
+      "answers": [
+        { "id": "q4_a", "text": "0", "correct": true },
+        { "id": "q4_b", "text": "10", "correct": false },
+        { "id": "q4_c", "text": "undefined", "correct": false }
+      ],
+      "feedback": "?? only replaces null and undefined. 0 is a real value, so it is kept. (`count || 10` would give 10.)"
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which loop is the best choice for visiting every item in an array?",
+      "answers": [
+        { "id": "q5_a", "text": "for...of", "correct": true },
+        { "id": "q5_b", "text": "do...while", "correct": false },
+        { "id": "q5_c", "text": "switch", "correct": false }
+      ],
+      "feedback": "for...of visits each item directly and gives each item its correct type."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `continue` do inside a loop?",
+      "answers": [
+        { "id": "q6_a", "text": "Ends the whole loop", "correct": false },
+        { "id": "q6_b", "text": "Skips the rest of the current round and starts the next one", "correct": true },
+        { "id": "q6_c", "text": "Restarts the loop from the beginning", "correct": false }
+      ],
+      "feedback": "break ends the loop. continue skips to the next round."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "With `noUncheckedIndexedAccess` on, what is the type of `\"kiwi\"[0]`?",
+      "answers": [
+        { "id": "q7_a", "text": "string", "correct": false },
+        { "id": "q7_b", "text": "string | undefined", "correct": true },
+        { "id": "q7_c", "text": "char", "correct": false }
+      ],
+      "feedback": "An index may be out of range, so the checker includes undefined. TypeScript has no separate char type."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `(4.5).toFixed(2)` return?",
+      "answers": [
+        { "id": "q8_a", "text": "The number 4.5", "correct": false },
+        { "id": "q8_b", "text": "The text \"4.50\"", "correct": true },
+        { "id": "q8_c", "text": "The number 4.50", "correct": false }
+      ],
+      "feedback": "toFixed returns a string. If you need a number again, convert it with Number(...)."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which statements about `replace` and `replaceAll` are true?",
+      "answers": [
+        { "id": "q9_a", "text": "replace with a string changes only the first match", "correct": true },
+        { "id": "q9_b", "text": "replaceAll changes every match", "correct": true },
+        { "id": "q9_c", "text": "Both change the original string in place", "correct": false },
+        { "id": "q9_d", "text": "Both return a new string", "correct": true }
+      ],
+      "feedback": "Strings are immutable. Every string method returns a new string and leaves the original unchanged."
+    }
+  ]
+}

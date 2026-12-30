@@ -1,0 +1,56 @@
+{
+  "id": "ts-functions",
+  "title": "Functions",
+  "description": "Define and call functions with typed parameters and return values, use optional, default and rest parameters, pass functions around as values, and understand scope and recursion.",
+  "lessons": [
+    {
+      "id": "defining-functions",
+      "title": "Defining and Calling Functions",
+      "type": "content",
+      "markdownPath": "defining-functions.md",
+      "objectives": [
+        "Write functions with typed parameters and return types",
+        "Tell parameters from arguments and read call-site errors",
+        "Use void and arrow functions",
+        "Write small, pure, focused functions"
+      ]
+    },
+    {
+      "id": "parameters-in-depth",
+      "title": "Optional, Default and Rest Parameters",
+      "type": "content",
+      "markdownPath": "parameters-in-depth.md",
+      "objectives": [
+        "Make parameters optional with ? and give them defaults",
+        "Accept any number of arguments with rest parameters",
+        "Pass an options object instead of many parameters",
+        "Use never for functions that do not return"
+      ]
+    },
+    {
+      "id": "functions-as-values",
+      "title": "Functions as Values: Callbacks and Closures",
+      "type": "content",
+      "markdownPath": "functions-as-values.md",
+      "objectives": [
+        "Pass functions as arguments and return them from functions",
+        "Name function types with type aliases",
+        "Explain closures and build a private counter",
+        "Use map, filter, reduce and sort with callbacks"
+      ]
+    },
+    {
+      "id": "recursion-and-scope",
+      "title": "Scope and Recursion",
+      "type": "content",
+      "markdownPath": "recursion-and-scope.md",
+      "objectives": [
+        "Explain module, function and block scope, and shadowing",
+        "Write recursive functions with a base case",
+        "Recognise a missing base case",
+        "Choose between recursion and a loop"
+      ]
+    },
+    { "id": "quiz", "title": "Functions Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

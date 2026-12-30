@@ -1,0 +1,68 @@
+{
+  "id": "ts-data-structures",
+  "title": "Data Structures",
+  "description": "Model data with arrays, tuples, objects, interfaces, records, maps and sets, and use destructuring, spread and array methods to work with it.",
+  "lessons": [
+    {
+      "id": "arrays-and-tuples",
+      "title": "Arrays and Tuples",
+      "type": "content",
+      "markdownPath": "arrays-and-tuples.md",
+      "objectives": [
+        "Create, read, add to and remove from arrays",
+        "Handle possibly-missing items safely with noUncheckedIndexedAccess",
+        "Use readonly arrays to prevent accidental changes",
+        "Describe fixed-shape data with tuples and as const"
+      ]
+    },
+    {
+      "id": "objects-and-interfaces",
+      "title": "Objects, Type Aliases and Interfaces",
+      "type": "content",
+      "markdownPath": "objects-and-interfaces.md",
+      "objectives": [
+        "Create objects and read, change and add properties",
+        "Name object shapes with interface and type, and choose between them",
+        "Use optional and readonly properties and extend shapes",
+        "Explain structural typing and excess property checks"
+      ]
+    },
+    {
+      "id": "destructuring-and-spread",
+      "title": "Destructuring and Spread",
+      "type": "content",
+      "markdownPath": "destructuring-and-spread.md",
+      "objectives": [
+        "Pull values out of objects and arrays with destructuring",
+        "Rename, default and nest destructured values",
+        "Copy and combine arrays and objects with spread",
+        "Explain why spread is shallow and when to use structuredClone"
+      ]
+    },
+    {
+      "id": "array-methods-in-depth",
+      "title": "Array Methods in Depth",
+      "type": "content",
+      "markdownPath": "array-methods-in-depth.md",
+      "objectives": [
+        "Use map, filter, find, some, every and reduce confidently",
+        "Sort without mutating using toSorted",
+        "Chain methods into readable pipelines",
+        "Choose the right method for a job"
+      ]
+    },
+    {
+      "id": "maps-sets-and-records",
+      "title": "Dictionaries: Records, Maps and Sets",
+      "type": "content",
+      "markdownPath": "maps-sets-and-records.md",
+      "objectives": [
+        "Use Record for lookup tables, including with fixed keys",
+        "Use Map and Set and know when they beat plain objects",
+        "Count and de-duplicate data",
+        "Convert data to JSON text and back, and know the risk"
+      ]
+    },
+    { "id": "quiz", "title": "Data Structures Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

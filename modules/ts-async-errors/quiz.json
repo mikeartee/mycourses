@@ -1,0 +1,128 @@
+{
+  "title": "Async and Errors Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does an `async` function always return?",
+      "answers": [
+        { "id": "q1_a", "text": "A Promise", "correct": true },
+        { "id": "q1_b", "text": "undefined", "correct": false },
+        { "id": "q1_c", "text": "Whatever its return statement gives, unchanged", "correct": false }
+      ],
+      "feedback": "An async function wraps its return value in a promise. That is why its return type is written Promise<T>."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `await` do?",
+      "answers": [
+        { "id": "q2_a", "text": "Pauses the async function until the promise settles, then gives its value or throws its error", "correct": true },
+        { "id": "q2_b", "text": "Blocks the whole program until the promise finishes", "correct": false },
+        { "id": "q2_c", "text": "Turns a promise into a callback", "correct": false }
+      ],
+      "feedback": "Only the async function pauses. The rest of the program can keep running."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does this print? `console.log(\"A\"); setTimeout(() => console.log(\"B\"), 0); Promise.resolve().then(() => console.log(\"C\")); console.log(\"D\");`",
+      "answers": [
+        { "id": "q3_a", "text": "A D C B", "correct": true },
+        { "id": "q3_b", "text": "A B C D", "correct": false },
+        { "id": "q3_c", "text": "A C D B", "correct": false }
+      ],
+      "feedback": "Synchronous code runs first (A, D), then promise callbacks (C), then timers (B)."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You have three independent jobs. What is the best way to run them at the same time and wait for all?",
+      "answers": [
+        { "id": "q4_a", "text": "await Promise.all([a(), b(), c()])", "correct": true },
+        { "id": "q4_b", "text": "await a(); await b(); await c();", "correct": false },
+        { "id": "q4_c", "text": "[a, b, c].forEach(async (f) => await f())", "correct": false }
+      ],
+      "feedback": "Promise.all runs them in parallel and keeps results in order. Sequential awaits take the sum of the times, and forEach does not wait for async callbacks."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why is the variable in `catch (error)` typed `unknown`?",
+      "answers": [
+        { "id": "q5_a", "text": "JavaScript lets you throw any value, so you must check what was thrown", "correct": true },
+        { "id": "q5_b", "text": "Because errors are always strings", "correct": false },
+        { "id": "q5_c", "text": "Because TypeScript cannot read error messages", "correct": false }
+      ],
+      "feedback": "Narrow it with instanceof Error before reading error.message."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What should you do in a catch block when you do not know how to handle an error?",
+      "answers": [
+        { "id": "q6_a", "text": "Rethrow it", "correct": true },
+        { "id": "q6_b", "text": "Ignore it with an empty catch block", "correct": false },
+        { "id": "q6_c", "text": "Convert it to a string and continue", "correct": false }
+      ],
+      "feedback": "Swallowing unknown errors hides real bugs. Handle what you understand and let the rest travel up."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "When is returning a `Result` better than throwing?",
+      "answers": [
+        { "id": "q7_a", "text": "For expected failures, such as invalid input, that callers should handle", "correct": true },
+        { "id": "q7_b", "text": "For corrupted files and lost connections", "correct": false },
+        { "id": "q7_c", "text": "Never", "correct": false }
+      ],
+      "feedback": "A Result puts the failure in the return type, so the checker forces callers to deal with it."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "`fetch(\"/missing\")` receives a 404 response. What does `await fetch(...)` do?",
+      "answers": [
+        { "id": "q8_a", "text": "It resolves normally, and you must check response.ok yourself", "correct": true },
+        { "id": "q8_b", "text": "It throws an error automatically", "correct": false },
+        { "id": "q8_c", "text": "It returns null", "correct": false }
+      ],
+      "feedback": "fetch only rejects for network failures. HTTP error statuses still give a response."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which statements about `JSON.parse(text) as User` are true?",
+      "answers": [
+        { "id": "q9_a", "text": "It checks nothing at runtime", "correct": true },
+        { "id": "q9_b", "text": "Wrong data flows through carrying the wrong type", "correct": true },
+        { "id": "q9_c", "text": "It validates that the fields have the right types", "correct": false },
+        { "id": "q9_d", "text": "A safer approach is to parse as unknown and validate", "correct": true }
+      ],
+      "feedback": "An assertion only changes what the checker believes. Validate untrusted data at the boundary."
+    },
+    {
+      "id": "q10",
+      "questionNumber": 10,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the benefit of deriving a type from a validator with `type User = Infer<typeof User>`?",
+      "answers": [
+        { "id": "q10_a", "text": "The runtime check and the compile-time type are defined once, so they cannot drift apart", "correct": true },
+        { "id": "q10_b", "text": "It makes the program run faster", "correct": false },
+        { "id": "q10_c", "text": "It removes the need for any validation", "correct": false }
+      ],
+      "feedback": "Writing the shape once removes the risk of an interface and its checker disagreeing."
+    }
+  ]
+}

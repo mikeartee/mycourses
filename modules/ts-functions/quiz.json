@@ -1,0 +1,116 @@
+{
+  "title": "Functions Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "In `function area(width: number, height: number): number`, what is the `: number` after the parentheses?",
+      "answers": [
+        { "id": "q1_a", "text": "The return type", "correct": true },
+        { "id": "q1_b", "text": "A third parameter", "correct": false },
+        { "id": "q1_c", "text": "The type of the function name", "correct": false }
+      ],
+      "feedback": "The annotation after the parameter list is the type of the value the function returns."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "In the call `greet(\"Aroha\")`, what is `\"Aroha\"`?",
+      "answers": [
+        { "id": "q2_a", "text": "A parameter", "correct": false },
+        { "id": "q2_b", "text": "An argument", "correct": true },
+        { "id": "q2_c", "text": "A return value", "correct": false }
+      ],
+      "feedback": "Parameters appear in the function definition. Arguments are the values you pass in a call."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the type of `title` inside `function greet(name: string, title?: string)`?",
+      "answers": [
+        { "id": "q3_a", "text": "string", "correct": false },
+        { "id": "q3_b", "text": "string | undefined", "correct": true },
+        { "id": "q3_c", "text": "any", "correct": false }
+      ],
+      "feedback": "An omitted optional parameter is undefined, so the checker makes you handle both cases before treating it as a string."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `function total(...numbers: number[])` allow?",
+      "answers": [
+        { "id": "q4_a", "text": "Calling it with any number of number arguments", "correct": true },
+        { "id": "q4_b", "text": "Calling it with exactly one array only", "correct": false },
+        { "id": "q4_c", "text": "Calling it with numbers or text", "correct": false }
+      ],
+      "feedback": "A rest parameter gathers all extra arguments into an array of the declared type."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which statement best describes a closure?",
+      "answers": [
+        { "id": "q5_a", "text": "A function that cannot be called twice", "correct": false },
+        { "id": "q5_b", "text": "A function that remembers the variables from where it was created", "correct": true },
+        { "id": "q5_c", "text": "A function with no parameters", "correct": false }
+      ],
+      "feedback": "A closure keeps access to the variables of the scope where it was created, even after that scope has finished running."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these are true about `[40, 100, 25].sort()` with no callback?",
+      "answers": [
+        { "id": "q6_a", "text": "It sorts the items as text, so 100 comes before 25", "correct": true },
+        { "id": "q6_b", "text": "It changes the original array", "correct": true },
+        { "id": "q6_c", "text": "It sorts numbers from smallest to largest", "correct": false },
+        { "id": "q6_d", "text": "Passing (a, b) => a - b sorts numbers correctly", "correct": true }
+      ],
+      "feedback": "Sort converts items to text by default and changes the array in place. Give numbers a comparison function, and copy the array first if you need to keep the original."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `numbers.map((n) => n * 2)` return?",
+      "answers": [
+        { "id": "q7_a", "text": "A new array with each item doubled", "correct": true },
+        { "id": "q7_b", "text": "The original array changed in place", "correct": false },
+        { "id": "q7_c", "text": "A single number", "correct": false }
+      ],
+      "feedback": "map builds a new array by transforming each item. It does not change the original."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does every recursive function need to avoid running forever?",
+      "answers": [
+        { "id": "q8_a", "text": "A base case that stops the recursion", "correct": true },
+        { "id": "q8_b", "text": "A void return type", "correct": false },
+        { "id": "q8_c", "text": "At least two parameters", "correct": false }
+      ],
+      "feedback": "Without a reachable base case, the calls pile up until Node stops with a RangeError (maximum call stack size exceeded)."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why does the checker reject this? `function sign(n: number): string { if (n > 0) { return \"positive\"; } }`",
+      "answers": [
+        { "id": "q9_a", "text": "Not every path returns a string, for example when n is 0 or negative", "correct": true },
+        { "id": "q9_b", "text": "Functions cannot contain if statements", "correct": false },
+        { "id": "q9_c", "text": "n should be a string", "correct": false }
+      ],
+      "feedback": "With an explicit return type, the checker verifies that every path returns a value of that type."
+    }
+  ]
+}

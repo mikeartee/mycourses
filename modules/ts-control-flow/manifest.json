@@ -1,0 +1,44 @@
+{
+  "id": "ts-control-flow",
+  "title": "Control Flow, Text and Numbers",
+  "description": "Make decisions with comparisons and conditionals, repeat work with loops, and handle text and numbers with the built-in tools.",
+  "lessons": [
+    {
+      "id": "conditionals-and-comparison",
+      "title": "Making Decisions: Conditionals and Comparison",
+      "type": "content",
+      "markdownPath": "conditionals-and-comparison.md",
+      "objectives": [
+        "Compare values with === and combine conditions with &&, || and !",
+        "Write if, else if, else, switch and ternary expressions",
+        "Explain truthy and falsy values and why 0 and \"\" can mislead",
+        "Use ?? and ?. to handle missing values, and see your first narrowing"
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Repeating Work with Loops",
+      "type": "content",
+      "markdownPath": "loops.md",
+      "objectives": [
+        "Write for, while, do...while and for...of loops",
+        "Accumulate a result across rounds of a loop",
+        "Use break and continue",
+        "Choose the right loop for the job"
+      ]
+    },
+    {
+      "id": "strings-and-numbers",
+      "title": "Working with Text and Numbers",
+      "type": "content",
+      "markdownPath": "strings-and-numbers.md",
+      "objectives": [
+        "Search, slice, split, trim and replace text",
+        "Round, format and convert numbers",
+        "Parse text into numbers and handle failure honestly",
+        "Know when number is not enough and bigint is"
+      ]
+    },
+    { "id": "quiz", "title": "Control Flow Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

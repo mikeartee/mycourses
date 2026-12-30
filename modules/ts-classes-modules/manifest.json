@@ -1,0 +1,56 @@
+{
+  "id": "ts-classes-modules",
+  "title": "Classes, Modules and Node",
+  "description": "Model things with classes, share behaviour with inheritance and interfaces, split code across files with modules, and use Node's built-in tools for files, environment variables and dates.",
+  "lessons": [
+    {
+      "id": "classes-basics",
+      "title": "Classes",
+      "type": "content",
+      "markdownPath": "classes-basics.md",
+      "objectives": [
+        "Write classes with fields, constructors and methods",
+        "Use public, private, protected, readonly and #private",
+        "Write getters, setters and static members",
+        "Explain why parameter properties are not allowed in this setup and what to write instead"
+      ]
+    },
+    {
+      "id": "inheritance-and-interfaces",
+      "title": "Inheritance, Abstract Classes and implements",
+      "type": "content",
+      "markdownPath": "inheritance-and-interfaces.md",
+      "objectives": [
+        "Extend classes, call super and override methods",
+        "Write abstract classes and use polymorphism",
+        "Promise a shape with implements and program to interfaces",
+        "Prefer composition over deep inheritance"
+      ]
+    },
+    {
+      "id": "modules-and-imports",
+      "title": "Modules: Splitting Code Across Files",
+      "type": "content",
+      "markdownPath": "modules-and-imports.md",
+      "objectives": [
+        "Export and import named and default values",
+        "Use import type with verbatimModuleSyntax",
+        "Import Node built-ins with the node: prefix",
+        "Organise a project and avoid circular imports"
+      ]
+    },
+    {
+      "id": "node-and-dates",
+      "title": "Files, Environment and Dates in Node",
+      "type": "content",
+      "markdownPath": "node-and-dates.md",
+      "objectives": [
+        "Read, write and list files with node:fs",
+        "Load JSON safely by checking unknown data",
+        "Use process.argv, process.env and exit codes",
+        "Work with dates in UTC and format them with Intl"
+      ]
+    },
+    { "id": "quiz", "title": "Classes and Modules Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

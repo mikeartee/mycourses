@@ -1,0 +1,140 @@
+{
+  "title": "Type System Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Given `function f(id: string | number)`, which operation is allowed on `id` without narrowing?",
+      "answers": [
+        { "id": "q1_a", "text": "id.toUpperCase()", "correct": false },
+        { "id": "q1_b", "text": "id.toString()", "correct": true },
+        { "id": "q1_c", "text": "id.toFixed(2)", "correct": false }
+      ],
+      "feedback": "You can only use members that exist on every type in the union. Both string and number have toString()."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `type Light = \"red\" | \"amber\" | \"green\";` give you over plain `string`?",
+      "answers": [
+        { "id": "q2_a", "text": "The checker rejects any other string, including misspellings", "correct": true },
+        { "id": "q2_b", "text": "It makes the program run faster", "correct": false },
+        { "id": "q2_c", "text": "It converts text to uppercase", "correct": false }
+      ],
+      "feedback": "A union of literals allows only those exact values, and editors offer them as autocomplete."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "`let heading = \"north\"; go(heading);` fails when `go` expects `\"north\" | \"south\"`. Why?",
+      "answers": [
+        { "id": "q3_a", "text": "A let variable widens to string, which is not assignable to the literal union", "correct": true },
+        { "id": "q3_b", "text": "The word north is reserved", "correct": false },
+        { "id": "q3_c", "text": "Functions cannot take unions", "correct": false }
+      ],
+      "feedback": "let widens a literal to string. Use const, or annotate the variable with the union type."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is a discriminated union?",
+      "answers": [
+        { "id": "q4_a", "text": "A union of objects that share a property with a different literal value in each member", "correct": true },
+        { "id": "q4_b", "text": "A union that excludes undefined", "correct": false },
+        { "id": "q4_c", "text": "A union of only numbers", "correct": false }
+      ],
+      "feedback": "Checking the shared property, such as kind or status, narrows the whole object to one member."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the point of `const unreachable: never = shape;` in the default branch of a switch?",
+      "answers": [
+        { "id": "q5_a", "text": "It makes the checker report an error if a case is not handled", "correct": true },
+        { "id": "q5_b", "text": "It prints a warning when the program runs", "correct": false },
+        { "id": "q5_c", "text": "It deletes the shape", "correct": false }
+      ],
+      "feedback": "If every case is handled, shape is never at that point. Add a new union member and the assignment fails, pointing you at the code to update."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You receive a value from outside your program and do not know its type. Which type should you give it?",
+      "answers": [
+        { "id": "q6_a", "text": "any", "correct": false },
+        { "id": "q6_b", "text": "unknown", "correct": true },
+        { "id": "q6_c", "text": "object", "correct": false }
+      ],
+      "feedback": "unknown forces you to prove the type before using the value. any switches the checker off."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which statements about `value as string` are true?",
+      "answers": [
+        { "id": "q7_a", "text": "It does not check or convert anything while the program runs", "correct": true },
+        { "id": "q7_b", "text": "It makes the checker believe the value is a string", "correct": true },
+        { "id": "q7_c", "text": "It is as safe as typeof value === \"string\"", "correct": false },
+        { "id": "q7_d", "text": "If you are wrong, the program may crash later", "correct": true }
+      ],
+      "feedback": "An assertion only claims a type. A typeof check proves it."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why does `enum Direction { Up, Down }` give an error in this course's setup?",
+      "answers": [
+        { "id": "q8_a", "text": "erasableSyntaxOnly rejects it, because an enum produces real JavaScript that type stripping cannot run", "correct": true },
+        { "id": "q8_b", "text": "Enums were removed from JavaScript", "correct": false },
+        { "id": "q8_c", "text": "Enum names must be lowercase", "correct": false }
+      ],
+      "feedback": "Use a union of literals or an as const object instead."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Given `interface Person { name: string; age: number }`, what is `keyof Person`?",
+      "answers": [
+        { "id": "q9_a", "text": "\"name\" | \"age\"", "correct": true },
+        { "id": "q9_b", "text": "string | number", "correct": false },
+        { "id": "q9_c", "text": "Person[]", "correct": false }
+      ],
+      "feedback": "keyof gives a union of an object type's property names."
+    },
+    {
+      "id": "q10",
+      "questionNumber": 10,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `satisfies` do that a type annotation on the variable does not?",
+      "answers": [
+        { "id": "q10_a", "text": "It checks the value fits the type but keeps its precise inferred type", "correct": true },
+        { "id": "q10_b", "text": "It converts the value to the type at runtime", "correct": false },
+        { "id": "q10_c", "text": "It makes properties optional", "correct": false }
+      ],
+      "feedback": "An annotation widens the value to the declared type. satisfies validates without widening."
+    },
+    {
+      "id": "q11",
+      "questionNumber": 11,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which assignment is an error?",
+      "answers": [
+        { "id": "q11_a", "text": "const a: number = 5 as 5;", "correct": false },
+        { "id": "q11_b", "text": "const b: 5 = someNumber; where someNumber is declared as number", "correct": true },
+        { "id": "q11_c", "text": "const c: string | number = \"x\";", "correct": false }
+      ],
+      "feedback": "The type 5 is narrower than number. A narrower type goes into a wider one, but not the other way round."
+    }
+  ]
+}

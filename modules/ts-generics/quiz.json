@@ -1,0 +1,128 @@
+{
+  "title": "Generics Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What problem do generics solve?",
+      "answers": [
+        { "id": "q1_a", "text": "Writing one piece of code that stays correctly typed for many different types", "correct": true },
+        { "id": "q1_b", "text": "Making programs run faster", "correct": false },
+        { "id": "q1_c", "text": "Converting values between types at runtime", "correct": false }
+      ],
+      "feedback": "A type parameter is a placeholder filled in by the caller, so the output type can depend on the input type, which any cannot do."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Given `function first<T>(items: T[]): T | undefined`, what type is `first([\"a\", \"b\"])`?",
+      "answers": [
+        { "id": "q2_a", "text": "string | undefined", "correct": true },
+        { "id": "q2_b", "text": "T | undefined", "correct": false },
+        { "id": "q2_c", "text": "any", "correct": false }
+      ],
+      "feedback": "TypeScript infers T as string from the argument, so the result is string | undefined."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why is `function shout<T>(value: T) { return value.toUpperCase(); }` an error?",
+      "answers": [
+        { "id": "q3_a", "text": "T could be any type, including ones with no toUpperCase", "correct": true },
+        { "id": "q3_b", "text": "Generic functions cannot call methods", "correct": false },
+        { "id": "q3_c", "text": "toUpperCase is not a real method", "correct": false }
+      ],
+      "feedback": "An unconstrained T is only known to be some type. Add a constraint, such as T extends string."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `K extends keyof T` mean?",
+      "answers": [
+        { "id": "q4_a", "text": "K must be one of the property names of T", "correct": true },
+        { "id": "q4_b", "text": "K inherits from the class T", "correct": false },
+        { "id": "q4_c", "text": "K is a copy of T", "correct": false }
+      ],
+      "feedback": "keyof T is a union of T's property names, and extends in a type parameter means is assignable to."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "In `function getProp<T, K extends keyof T>(obj: T, key: K): T[K]`, what is `T[K]`?",
+      "answers": [
+        { "id": "q5_a", "text": "The type of the property named by key", "correct": true },
+        { "id": "q5_b", "text": "An array of T", "correct": false },
+        { "id": "q5_c", "text": "The key itself", "correct": false }
+      ],
+      "feedback": "T[K] is an indexed access type. Passing \"age\" for an object whose age is a number gives number."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which utility type would you use for an update function where the caller supplies only the fields that changed?",
+      "answers": [
+        { "id": "q6_a", "text": "Partial<T>", "correct": true },
+        { "id": "q6_b", "text": "Required<T>", "correct": false },
+        { "id": "q6_c", "text": "Readonly<T>", "correct": false }
+      ],
+      "feedback": "Partial<T> makes every property optional."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is `Omit<User, \"password\">`?",
+      "answers": [
+        { "id": "q7_a", "text": "User without the password property", "correct": true },
+        { "id": "q7_b", "text": "Only the password property of User", "correct": false },
+        { "id": "q7_c", "text": "User with password made optional", "correct": false }
+      ],
+      "feedback": "Omit removes the named properties. Pick keeps only the named properties."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these are true of `Exclude<\"a\" | \"b\" | \"c\", \"a\">`?",
+      "answers": [
+        { "id": "q8_a", "text": "The result is \"b\" | \"c\"", "correct": true },
+        { "id": "q8_b", "text": "It works on union types", "correct": true },
+        { "id": "q8_c", "text": "The result is \"a\"", "correct": false },
+        { "id": "q8_d", "text": "It can be built with a conditional type", "correct": true }
+      ],
+      "feedback": "Exclude removes union members assignable to the second argument. It is defined as T extends U ? never : T."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does the `infer` keyword do inside a conditional type?",
+      "answers": [
+        { "id": "q9_a", "text": "Captures part of the matched type under a name you can use in the result", "correct": true },
+        { "id": "q9_b", "text": "Converts a value to a type at runtime", "correct": false },
+        { "id": "q9_c", "text": "Makes a property optional", "correct": false }
+      ],
+      "feedback": "For example, T extends Promise<infer R> ? R : T captures the promise's inner type as R."
+    },
+    {
+      "id": "q10",
+      "questionNumber": 10,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A function is written `function log<T>(items: T[]): void` and T is used nowhere else. What is the better design?",
+      "answers": [
+        { "id": "q10_a", "text": "Use unknown[] instead, because T adds nothing", "correct": true },
+        { "id": "q10_b", "text": "Add more type parameters", "correct": false },
+        { "id": "q10_c", "text": "Change T to any", "correct": false }
+      ],
+      "feedback": "A type parameter should relate two or more places, such as an input and the output. If it appears only once, it is probably unnecessary."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ts-generics",
+  "title": "Generics",
+  "description": "Write code that works for many types with generic functions and types, constrain them with extends and keyof, use the built-in utility types, and build mapped and conditional types.",
+  "lessons": [
+    {
+      "id": "generics-basics",
+      "title": "Generics: Code That Works for Many Types",
+      "type": "content",
+      "markdownPath": "generics-basics.md",
+      "objectives": [
+        "Explain the problem generics solve and why any is not the answer",
+        "Write generic functions, interfaces and type aliases",
+        "Let TypeScript infer type parameters and supply them when needed",
+        "Decide when a generic is unnecessary"
+      ]
+    },
+    {
+      "id": "constraints-and-keyof",
+      "title": "Constraints: Telling Generics What They Need",
+      "type": "content",
+      "markdownPath": "constraints-and-keyof.md",
+      "objectives": [
+        "Constrain a type parameter with extends",
+        "Combine keyof and indexed access for safe property access",
+        "Write functions that require the minimum shape and preserve the rest",
+        "Build generic helpers such as groupBy and pluck"
+      ]
+    },
+    {
+      "id": "utility-types",
+      "title": "Built-in Utility Types",
+      "type": "content",
+      "markdownPath": "utility-types.md",
+      "objectives": [
+        "Use Partial, Required, Readonly, Pick, Omit and Record",
+        "Filter unions with Exclude, Extract and NonNullable",
+        "Read function types with ReturnType and Parameters",
+        "Compose utility types"
+      ]
+    },
+    {
+      "id": "mapped-and-conditional-types",
+      "title": "Mapped and Conditional Types",
+      "type": "content",
+      "markdownPath": "mapped-and-conditional-types.md",
+      "objectives": [
+        "Write mapped types with keyof and the ? and readonly modifiers",
+        "Build string types with template literal types",
+        "Write conditional types and use infer",
+        "Rebuild the built-in utility types yourself"
+      ]
+    },
+    {
+      "id": "generic-patterns",
+      "title": "Generics in Practice: Reusable Patterns",
+      "type": "content",
+      "markdownPath": "generic-patterns.md",
+      "objectives": [
+        "Build a typed cache, event emitter and Result type",
+        "Write generic helpers such as indexBy",
+        "Follow a checklist for deciding when and how to use generics"
+      ]
+    },
+    { "id": "quiz", "title": "Generics Quiz", "type": "quiz", "quizPath": "quiz.json" }
+  ]
+}

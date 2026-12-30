@@ -1,0 +1,141 @@
+{
+  "title": "Data Structures Quiz",
+  "type": "quiz",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "With `noUncheckedIndexedAccess` on, what is the type of `names[0]` when `names` is a `string[]`?",
+      "answers": [
+        { "id": "q1_a", "text": "string", "correct": false },
+        { "id": "q1_b", "text": "string | undefined", "correct": true },
+        { "id": "q1_c", "text": "string[]", "correct": false }
+      ],
+      "feedback": "The array might be empty or shorter than you expect, so the checker includes undefined. A for...of loop avoids the problem."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `const items: string[] = []; items.push(\"a\");` do when `items` is declared with `const`?",
+      "answers": [
+        { "id": "q2_a", "text": "It works. const stops reassignment of the variable, not changes to the array's contents", "correct": true },
+        { "id": "q2_b", "text": "It is an error, because a const array cannot change", "correct": false },
+        { "id": "q2_c", "text": "It creates a new array", "correct": false }
+      ],
+      "feedback": "const protects the binding, not the contents. Use readonly string[] when you want the contents protected too."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "How does a tuple such as `[string, number]` differ from `(string | number)[]`?",
+      "answers": [
+        { "id": "q3_a", "text": "A tuple has a fixed length and each position has its own type", "correct": true },
+        { "id": "q3_b", "text": "A tuple can hold any number of items of any type", "correct": false },
+        { "id": "q3_c", "text": "There is no difference", "correct": false }
+      ],
+      "feedback": "In a tuple, position 0 is a string and position 1 is a number, and no other length is allowed."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these methods change the original array in place?",
+      "answers": [
+        { "id": "q4_a", "text": "push", "correct": true },
+        { "id": "q4_b", "text": "map", "correct": false },
+        { "id": "q4_c", "text": "sort", "correct": true },
+        { "id": "q4_d", "text": "splice", "correct": true },
+        { "id": "q4_e", "text": "toSorted", "correct": false }
+      ],
+      "feedback": "push, sort and splice mutate the array. map, filter, slice and toSorted return new arrays."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "`const dog = { name: \"Rex\", breed: \"Collie\" }; greet(dog);` where `greet` accepts `{ name: string }`. Why does this compile?",
+      "answers": [
+        { "id": "q5_a", "text": "Structural typing: dog has a string name, which is all greet requires", "correct": true },
+        { "id": "q5_b", "text": "Because dog was declared with const", "correct": false },
+        { "id": "q5_c", "text": "It does not compile", "correct": false }
+      ],
+      "feedback": "A value fits a type when it has the required shape. Extra properties are only rejected for object literals written directly where the type is expected."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "In `const { name: fullName } = user;`, what does the colon mean?",
+      "answers": [
+        { "id": "q6_a", "text": "A type annotation saying name is a fullName", "correct": false },
+        { "id": "q6_b", "text": "Take the name property and call the variable fullName", "correct": true },
+        { "id": "q6_c", "text": "Assign fullName to the name property", "correct": false }
+      ],
+      "feedback": "In a destructuring pattern, a colon renames. It is not a type annotation."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does `{ ...defaults, ...overrides }` do when both objects have a `theme` property?",
+      "answers": [
+        { "id": "q7_a", "text": "Uses the theme from overrides, because the later object wins", "correct": true },
+        { "id": "q7_b", "text": "Uses the theme from defaults, because it came first", "correct": false },
+        { "id": "q7_c", "text": "Reports an error about the duplicate key", "correct": false }
+      ],
+      "feedback": "When spreading, later properties replace earlier ones. That is how you layer overrides on top of defaults."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "`const copy = { ...original };` where `original.tags` is an array. What is true of `copy.tags`?",
+      "answers": [
+        { "id": "q8_a", "text": "It is the same array as original.tags, because spread copies only the top level", "correct": true },
+        { "id": "q8_b", "text": "It is a fully independent copy", "correct": false },
+        { "id": "q8_c", "text": "It is undefined", "correct": false }
+      ],
+      "feedback": "Spread is shallow. Use structuredClone(original) for an independent deep copy."
+    },
+    {
+      "id": "q9",
+      "questionNumber": 9,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which call turns `[1, 2, 3]` into `[2, 4, 6]` without changing the original?",
+      "answers": [
+        { "id": "q9_a", "text": "[1, 2, 3].map((n) => n * 2)", "correct": true },
+        { "id": "q9_b", "text": "[1, 2, 3].filter((n) => n * 2)", "correct": false },
+        { "id": "q9_c", "text": "[1, 2, 3].find((n) => n * 2)", "correct": false }
+      ],
+      "feedback": "map transforms every item into a new array. filter keeps items, and find returns one item."
+    },
+    {
+      "id": "q10",
+      "questionNumber": 10,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the best tool for \"have I seen this value before?\" over a large collection?",
+      "answers": [
+        { "id": "q10_a", "text": "A Set", "correct": true },
+        { "id": "q10_b", "text": "An array searched with includes in a loop", "correct": false },
+        { "id": "q10_c", "text": "A tuple", "correct": false }
+      ],
+      "feedback": "A Set stores unique values and checks membership quickly with has."
+    },
+    {
+      "id": "q11",
+      "questionNumber": 11,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What type does `JSON.parse(text)` return, and why does that matter?",
+      "answers": [
+        { "id": "q11_a", "text": "any, so TypeScript cannot check the shape of the data and you must validate it", "correct": true },
+        { "id": "q11_b", "text": "object, so it is always safe", "correct": false },
+        { "id": "q11_c", "text": "The type you declared on the variable, checked automatically", "correct": false }
+      ],
+      "feedback": "The text could contain anything, so parsed data is untrusted. Module 8 shows how to validate it."
+    }
+  ]
+}
