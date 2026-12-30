@@ -13,6 +13,7 @@ import {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const valid = path.join(here, '../../test/fixtures/valid');
 const broken = path.join(here, '../../test/fixtures/broken');
+const realContent = path.join(here, '../..');
 
 describe('content loader', () => {
   it('loads courses from a content root', () => {
@@ -52,6 +53,22 @@ describe('content validation', () => {
     expect(errors.some((e) => e.includes('no correct answer'))).toBe(true);
   });
 });
+
+describe('real course content', () => {
+  it('is valid, so a broken course can never be deployed', () => {
+    expect(validateContent(realContent)).toEqual([]);
+  });
+});
+
+describe('quiz rules', () => {
+  it('requires exactly one correct answer for MULTIPLE_CHOICE questions', () => {
+    expect(errors2().some((e) => e.includes('exactly one correct answer'))).toBe(true);
+  });
+});
+
+function errors2(): string[] {
+  return validateContent(broken);
+}
 
 describe('slugify', () => {
   it('lowercases and hyphenates', () => {

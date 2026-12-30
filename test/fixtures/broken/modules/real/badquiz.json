@@ -11,6 +11,24 @@
         { "id": "a", "text": "A", "correct": false },
         { "id": "b", "text": "B", "correct": false }
       ]
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Two correct options in a single-answer question",
+      "answers": [
+        { "id": "a", "text": "A", "correct": true },
+        { "id": "b", "text": "B", "correct": true }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Several correct options are fine here",
+      "answers": [
+        { "id": "a", "text": "A", "correct": true },
+        { "id": "b", "text": "B", "correct": true }
+      ]
     }
   ]
 }

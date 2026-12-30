@@ -1,6 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { markedHighlight } from 'marked-highlight';
+import hljs from 'highlight.js';
+
+// Highlight fenced code at build time, so no third-party script is loaded when
+// a learner reads a lesson. Unknown or missing languages fall back to plain text.
+marked.use(
+  markedHighlight({
+    langPrefix: 'hljs language-',
+    emptyLangClass: 'hljs',
+    highlight(code: string, lang: string): string {
+      const language: string = hljs.getLanguage(lang) ? lang : 'plaintext';
+      return hljs.highlight(code, { language }).value;
+    },
+  }),
+);
 
 export interface QuizAnswer {
   id: string;
@@ -231,8 +246,13 @@ export function validateContent(rootDir?: string): string[] {
         try {
           const q = readJson<Quiz>(p);
           for (const question of q.questions ?? []) {
-            if (!(question.answers ?? []).some((a) => a.correct)) {
+            const correctCount = (question.answers ?? []).filter((a) => a.correct).length;
+            if (correctCount === 0) {
               errors.push(`${mod.id}/${l.id}/${question.id}: no correct answer`);
+            } else if (question.type === 'MULTIPLE_CHOICE' && correctCount > 1) {
+              errors.push(
+                `${mod.id}/${l.id}/${question.id}: a MULTIPLE_CHOICE question must have exactly one correct answer (found ${correctCount})`,
+              );
             }
           }
         } catch {

@@ -15,24 +15,16 @@ const { title, wide = false } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
-    />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="brand" href={href('/')}>mycourses</a>
     </header>
-    <main class:list={['container', { 'container--wide': wide }]}>
+    <main id="main" class:list={['container', { 'container--wide': wide }]}>
       <slot />
     </main>
     <footer class="site-footer">Built with Astro, deployed on GitHub Pages.</footer>
 
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
-    ></script>
-    <script is:inline>
-      if (window.hljs) window.hljs.highlightAll();
-    </script>
   </body>
 </html>
